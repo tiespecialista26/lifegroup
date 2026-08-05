@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestão Life Group - Discípulos de Jesus</title>
+  <link rel="icon" href="image.png" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <section id="login-screen" class="screen active">
+      <div class="login-card">
+        <div class="brand">
+      <img class="brand-icon" src="image.png" alt="Life Group" />
+            <h1>Gestão Life Group</h1>
+            <p>Discípulos de Jesus - Paz Church</p>
+          </div>
+        </div>
+
+        <form id="login-form">
+          <label>E-mail</label>
+          <input type="email" id="login-email" placeholder="usuario@paz.church" required />
+
+          <label>Senha</label>
+          <input type="password" id="login-password" placeholder="Senha" required />
+
+          <button type="submit">Entrar</button>
+        </form>
+
+        <div id="login-message" class="message"></div>
+      </div>
+    </section>
+
+    <section id="dashboard-screen" class="screen">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <img class="brand-icon sidebar-icon" src="image.png" alt="Life Group" />
+          <div>
+            <h2>Life Group</h2>
+            <small>Discípulos de Jesus</small>
+          </div>
+        </div>
+
+        <nav>
+          <button class="nav-btn active" data-view="members">Membros</button>
+          <button class="nav-btn" data-view="frequency">Frequência</button>
+          <button class="nav-btn" data-view="birthdays">Aniversariantes</button>
+          <button class="nav-btn" data-view="visitors">Visitantes</button>
+        </nav>
+
+        <div class="user-box">
+          <span id="user-name">Usuário</span>
+          <button id="logout-btn">Sair</button>
+        </div>
+      </aside>
+
+      <main class="content">
+        <div id="members-view" class="view active">
+          <div class="section-header">
+            <h3>Lista de Membros</h3>
+            <button id="add-member-btn" class="primary">Cadastrar membro</button>
+          </div>
+          <div id="members-table-wrap" class="table-wrap"></div>
+        </div>
+
+        <div id="frequency-view" class="view">
+          <div class="section-header">
+            <h3>Frequência</h3>
+          </div>
+          <div id="frequency-grid" class="frequency-grid"></div>
+        </div>
+
+        <div id="birthdays-view" class="view">
+          <div class="section-header">
+            <h3>Aniversariantes</h3>
+          </div>
+          <div id="birthday-list" class="list-card"></div>
+        </div>
+
+        <div id="visitors-view" class="view">
+          <div class="section-header">
+            <h3>Visitantes</h3>
+          </div>
+          <div id="visitors-list" class="list-card"></div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <dialog id="member-dialog">
+    <form id="member-form" method="dialog">
+      <h3 id="member-form-title">Cadastro de membro</h3>
+      <div class="form-grid">
+        <label>Nome<input type="text" id="field-name" required /></label>
+        <label>Telefone<input type="text" id="field-phone" required /></label>
+        <label>E-mail<input type="email" id="field-email" /></label>
+        <label>Data de nascimento<input type="date" id="field-birth" /></label>
+        <label>Função
+          <select id="field-role">
+            <option value="">Sem função</option>
+            <option value="Dirigente">Dirigente</option>
+            <option value="Auxiliar">Auxiliar</option>
+            <option value="Líder">Líder</option>
+          </select>
+        </label>
+        <label>Encontro
+          <select id="field-meeting-day">
+            <option value="">Sem encontro</option>
+            <option value="quarta">Quarta</option>
+            <option value="quinta">Quinta</option>
+            <option value="ambas">Quarta e Quinta</option>
+          </select>
+        </label>
+        <label>Visitante
+          <select id="field-visitor">
+            <option value="false">Não</option>
+            <option value="true">Sim</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" id="cancel-member-btn">Cancelar</button>
+        <button type="submit" class="primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="password-dialog">
+    <form id="password-form" method="dialog">
+      <h3>Trocar senha</h3>
+      <label>Nova senha<input type="password" id="new-password" required /></label>
+      <label>Confirmar nova senha<input type="password" id="confirm-password" required /></label>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-password-btn">Cancelar</button>
+        <button type="submit" class="primary">Salvar nova senha</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
